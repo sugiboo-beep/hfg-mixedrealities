@@ -1,0 +1,158 @@
+# Pages CMS configuration (https://pagescms.org): lets people add and edit works, events,
+# the student list and the landing-page pop-up from a web form, with no code involved.
+#
+# Everything edited here lives in content/cms/*.json and assets/img/uploads/. The deploy
+# workflow (.github/workflows/pages.yml) rebuilds the whole site from those files on every save.
+
+media:
+  input: assets/img/uploads
+  output: /assets/img/uploads
+  extensions: [jpg, jpeg, png, webp, gif]
+  rename: safe
+
+settings:
+  content:
+    # Keep any JSON keys this form does not know about instead of deleting them on save.
+    merge: true
+
+content:
+  - name: works
+    label: Student works
+    type: collection
+    path: content/cms/works
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title
+      fields: [title, author, project]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Title of the work
+        type: string
+        required: true
+      - name: author
+        label: Student name
+        type: string
+        required: true
+        description: Use the spelling from the Students list.
+      - name: project
+        label: Project
+        type: select
+        required: true
+        options:
+          values:
+            - { value: the-floor-is-lava, label: The Floor is Lava }
+            - { value: frameworks-of-fiction, label: Frameworks of Fiction }
+            - { value: remember-the-future, label: Remember the Future }
+            - { value: grand-hotel-waldlust, label: Grand Hotel Waldlust }
+            - { value: disruptive-worlding, label: Disruptive Worlding }
+            - { value: hybrid-biennale-hellerau, label: Hybrid Biennale Hellerau }
+            - { value: diploma, label: Diploma }
+      - name: images
+        label: Images
+        type: image
+        required: true
+        description: The first image is the thumbnail. Use JPG, PNG or WebP (not HEIC).
+        options:
+          multiple: true
+      - name: body
+        label: Description (optional)
+        type: text
+        description: Leave a blank line between paragraphs.
+      - name: link
+        label: Link to more information (optional)
+        type: string
+      - name: link_label
+        label: Link text (optional)
+        type: string
+        description: For example "Read on UMBAU".
+      - name: subtitle
+        label: Subtitle (optional)
+        type: string
+      - name: note
+        label: Note (optional)
+        type: string
+      - name: order
+        label: Order in lists
+        type: number
+        description: Smaller numbers come first. Leave empty to list it after the others, alphabetically.
+
+  - name: events
+    label: Current and upcoming events
+    type: collection
+    path: content/cms/events
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title
+      fields: [title, date, place]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        label: Date and time
+        type: string
+        description: For example "Sat 26 Sept 2026, 13:00-17:00".
+      - name: place
+        label: Venue
+        type: string
+      - name: blurb
+        label: Short description
+        type: text
+      - name: image
+        label: Image (shown in the landing-page pop-up)
+        type: image
+      - name: link
+        label: Link with more information
+        type: string
+      - name: link_label
+        label: Link text
+        type: string
+        description: For example "Details and registration".
+      - name: order
+        label: Order in lists
+        type: number
+        description: Smaller numbers come first. The first event with an image appears in the pop-up.
+
+  - name: students
+    label: Students list
+    type: file
+    path: content/cms/students.json
+    format: json
+    fields:
+      - name: names
+        label: Student names
+        type: string
+        list: true
+        description: The page sorts them alphabetically by itself.
+
+  - name: announcement
+    label: Landing-page pop-up
+    type: file
+    path: content/cms/announcement.json
+    format: json
+    fields:
+      - name: enabled
+        label: Show the pop-up
+        type: boolean
+      - name: id
+        label: Announcement ID
+        type: string
+        description: Change this to show the pop-up again to people who already closed it.
+      - name: kicker
+        label: Small label
+        type: string
+      - name: text
+        label: Text (used when no event has an image)
+        type: string
+      - name: href
+        label: Link
+        type: string
+        description: Leave as it is to open the Events page.

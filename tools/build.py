@@ -12,7 +12,11 @@ import hashlib
 import html
 import json
 import shutil
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cms_content  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -194,10 +198,10 @@ class SiteBuilder:
     def __init__(self):
         self.site = json.loads((CONTENT / "site.json").read_text(encoding="utf-8"))
         self.text = json.loads((CONTENT / "text.json").read_text(encoding="utf-8"))
-        self.media = Media(
-            json.loads((CONTENT / "media_index.json").read_text(encoding="utf-8")),
-            self.site["captions"],
-        )
+        media_index = json.loads((CONTENT / "media_index.json").read_text(encoding="utf-8"))
+        # Works, events, student names and the pop-up that are edited through the web CMS.
+        self.cms_images = cms_content.merge(self.site, self.text, media_index)
+        self.media = Media(media_index, self.site["captions"])
         self.library = json.loads((CONTENT / "source" / "media.json").read_text(encoding="utf-8"))
 
     # ------------------------------------------------------------ chrome
@@ -725,6 +729,10 @@ class SiteBuilder:
                 if m["hash"] in self.media and m["hash"] not in seen:
                     seen.add(m["hash"])
                     hashes.append(m["hash"])
+        for h in self.cms_images:
+            if h in self.media and h not in seen:
+                seen.add(h)
+                hashes.append(h)
 
         body = f"""<main>
   <section class="page-head shell">

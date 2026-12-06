@@ -172,33 +172,6 @@
    "cover": "G2952547870625868394354467949734",
    "project": "the-floor-is-lava",
    "skip": 2
-  },
-  {
-   "slug": "michelle-emmert",
-   "source": "michelle-emmert",
-   "title": "Plumbing The Sublime",
-   "author": "Michelle Emmert",
-   "cover": "M3055928029201873255195050790054",
-   "project": "the-floor-is-lava",
-   "skip": 2
-  },
-  {
-   "slug": "paula-huaynalaya",
-   "source": "paula-huaynalaya",
-   "title": "The Burning Field",
-   "author": "Paula Huaynalaya",
-   "cover": "Q3055928029257213487416179444902",
-   "project": "the-floor-is-lava",
-   "skip": 2
-  },
-  {
-   "slug": "hoin-ji",
-   "source": "hoin-ji",
-   "title": "Hoin III",
-   "author": "Hoin Ji",
-   "cover": "W3055928029164979767047631686822",
-   "project": "diploma",
-   "skip": 2
   }
  ],
  "sections": [
@@ -206,55 +179,7 @@
    "slug": "people/students",
    "source": "students",
    "title": "Students",
-   "group": "People",
-   "names": [
-    "Alejandra Janus",
-    "Alexis Puget",
-    "Alina Virnich",
-    "Anna Manakina",
-    "Anna Schär",
-    "Antonia Sanden",
-    "Benedikt Endres",
-    "Chelsea Kim",
-    "Daeyong Lee",
-    "Flora Güldenpfennig",
-    "Hoin Ji",
-    "Ilayda Kohl",
-    "Ilvy Geene",
-    "India Adams",
-    "Isabel Winter",
-    "Janis Zeckai",
-    "Jaya Demmer",
-    "Jette Schwabe",
-    "Johanna Namakonov",
-    "Johanna Namanokov",
-    "Josefine Leicht",
-    "Jule Köpke",
-    "Julia Ziegler",
-    "Julian Jaffé",
-    "Kyuwon Kim",
-    "Lennart Kleinwort",
-    "Lina Determann",
-    "Luis Rüttiger",
-    "Luise Peschko",
-    "Manu Sekou Cistof",
-    "Maximilian Alexander Zschiesche",
-    "Michelle Emmert",
-    "Moritz Kamil",
-    "Nis Peterson",
-    "Noa-Chen Ashkenazy",
-    "Paula Huaynalaya",
-    "Pauline Friedrich",
-    "Rosa Maas",
-    "Sophie Reissfelder",
-    "Stina Hellmann",
-    "Sukyoung Lee",
-    "Sunmi Kim",
-    "Tobias Ehrhardt",
-    "Wiebke Müller",
-    "Xinyi Yu",
-    "Zulfikar"
-   ]
+   "group": "People"
   },
   {
    "slug": "people/alumni",
@@ -317,25 +242,7 @@
   "Q3055928029109639534826503031974": "Figure 1"
  },
  "placeholder": "This section has no content on the source site yet. It is kept in place so the structure stays complete.",
- "announcement": {
-  "enabled": true,
-  "id": "aktwechsel-35mm-workshop",
-  "kicker": "Events",
-  "text": "Current & upcoming events",
-  "href": "events/index.html#upcoming"
- },
- "upcoming": [
-  {
-   "slug": "aktwechsel-35mm-workshop",
-   "title": "Aktwechsel – 35mm Workshop",
-   "date": "Sat 26 Sept 2026, 13:00–17:00",
-   "place": "Kino im Blauen Salon, HfG Karlsruhe",
-   "blurb": "Schnupperkurs zur analogen Filmvorführung: a hands-on introduction to 35mm film projection.",
-   "link": "https://hfg-karlsruhe.de/aktuelles/aktwechsel-35mm-workshop-26092026/",
-   "link_label": "Details and registration",
-   "image": "2B79D685F3DAA7FE174D1710"
-  }
- ],
+ "upcoming": [],
  "home_links": {
   "_note": "Landing-page Selected Works: image hash -> slug of a page in 'works'. null = not linked yet (TODO).",
   "M3055928029201873255195050790054": "michelle-emmert",

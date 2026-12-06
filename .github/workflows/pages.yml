@@ -23,9 +23,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the site
+        # Rebuilds every page from content/ (including whatever was saved in the web CMS) and
+        # turns newly uploaded images into thumbnails, so a CMS save is all it takes to publish.
+        run: |
+          pip install pillow
+          python tools/build.py
       - name: Leave out full-size originals
-        # Images are display-only on the site; the full-size files are never linked, so don't publish them.
-        run: rm -rf assets/img/full
+        # Images are display-only on the site; the full-size files and raw uploads are never linked, so don't publish them.
+        run: rm -rf assets/img/full assets/img/uploads
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
