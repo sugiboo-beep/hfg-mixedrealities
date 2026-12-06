@@ -305,37 +305,6 @@
     });
   }
 
-  /** Ink wipe over the page between documents. */
-  function Curtain() {
-    var curtain = document.querySelector(".curtain");
-    if (!curtain || CALM) return;
-
-    curtain.classList.add("is-out");
-
-    document.addEventListener("click", function (event) {
-      var link = event.target.closest("a");
-      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey) return;
-      if (link.target === "_blank") return;
-
-      var url = link.getAttribute("href") || "";
-      if (!url || url.charAt(0) === "#" || /^[a-z]+:/i.test(url)) return;
-
-      event.preventDefault();
-      curtain.classList.remove("is-out");
-      curtain.classList.add("is-in");
-      setTimeout(function () {
-        window.location.href = link.href;
-      }, 430);
-    });
-
-    /* Restore the page when the browser serves it from the back/forward cache. */
-    window.addEventListener("pageshow", function (event) {
-      if (!event.persisted) return;
-      curtain.classList.remove("is-in");
-      curtain.classList.add("is-out");
-    });
-  }
-
   /** Selected Works only: images can be dragged freely on the canvas. Motion beyond a small
       threshold counts as a drag; the images are display-only and open nothing. */
   function FreeformCollage() {
@@ -433,7 +402,6 @@
     new Scramble();
     new Unsettle(toast);
     new Ember(toast);
-    new Curtain();
     FreeformCollage();
     Promo();
 

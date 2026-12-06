@@ -165,6 +165,9 @@ class Page:
 
     def render(self, body: str) -> str:
         meta = self.builder.site["meta"]
+        if self.path != "index.html" and 'class="pager"' not in body and "</main>" in body:
+            nav = self.builder.pager(self, "top", self.path)
+            body = body.replace("</main>", f'<section class="shell band">{nav}</section>\n</main>')
         full_title = self.title if self.title == meta["title"] else f"{self.title} — {meta['title']}"
         return TEMPLATE.format(
             body_class=f"a-{self.accent}",
@@ -783,20 +786,40 @@ class SiteBuilder:
     # ------------------------------------------------------------- pager
 
     def pager(self, page: Page, group: str, slug: str) -> str:
+        """Previous / Home / Next, stepping through the given group of pages."""
         if group == "projects":
             items = [(p["slug"], p["title"], "projects/" + p["slug"] + ".html") for p in self.site["projects"]]
         elif group == "works":
             items = [(w["slug"], w["title"], "works/" + w["slug"] + ".html") for w in self.site["works"]]
+        elif group == "top":
+            items = [(e["href"], e["label"], e["href"]) for e in self.top_level()]
         else:
             items = [(s["slug"], s["title"], s["slug"] + ".html") for s in self.site["sections"]]
 
-        i = next((n for n, item in enumerate(items) if item[0] == slug), 0)
-        prev = items[i - 1]
-        nxt = items[(i + 1) % len(items)]
-        return f"""<nav class="pager">
-  <a class="prev" href="{page.url(prev[2])}"><span class="tag">Previous</span><span data-scramble>{esc(prev[1])}</span></a>
-  <a class="next" href="{page.url(nxt[2])}"><span class="tag">Next</span><span data-scramble>{esc(nxt[1])}</span></a>
+        i = next((n for n, item in enumerate(items) if item[0] == slug), None)
+        prev = items[i - 1] if i is not None else None
+        nxt = items[(i + 1) % len(items)] if i is not None else None
+
+        def cell(kind: str, tag: str, item) -> str:
+            if item is None:
+                return ""
+            return (f'<a class="{kind}" href="{page.url(item[2])}"><span class="tag">{tag}</span>'
+                    f'<span data-scramble>{esc(item[1])}</span></a>')
+
+        return f"""<nav class="pager" aria-label="Page navigation">
+  {cell('prev', 'Previous', prev)}
+  <a class="home" href="{page.url('index.html')}"><span class="tag">Back to</span><span data-scramble>Home</span></a>
+  {cell('next', 'Next', nxt)}
 </nav>"""
+
+    def top_level(self) -> list:
+        """Main navigation entries as (label, href) in order; People points at its first page."""
+        out = []
+        for entry in self.site["nav"]:
+            href = entry.get("href") or (entry["children"][0]["href"] if entry.get("children") else None)
+            if href:
+                out.append({"label": entry["label"], "href": href})
+        return out
 
 
 def esc(value: str) -> str:
@@ -824,7 +847,6 @@ TEMPLATE = """<!doctype html>
 <link rel="stylesheet" href="{css}">
 </head>
 <body class="{body_class}">
-<div class="curtain" aria-hidden="true"><span class="curtain-mark">&#9670;</span></div>
 <div class="spotlight" aria-hidden="true"></div>
 {header}
 <div class="page">
