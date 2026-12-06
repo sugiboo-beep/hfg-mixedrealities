@@ -1215,6 +1215,16 @@ a {
   margin-bottom: 0.4rem;
 }
 
+/* On wider screens each column is only as wide as its heading, and the sub-links hang below it
+   (they may run past the column's edge into the empty space beside it). That keeps the gap
+   between the headings identical, whatever sits under them. */
+@media (min-width: 701px) {
+  .foot-cols ul {
+    width: 0;
+    white-space: nowrap;
+  }
+}
+
 .colophon {
   display: flex;
   flex-wrap: wrap;
