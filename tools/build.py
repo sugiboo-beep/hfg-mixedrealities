@@ -290,13 +290,17 @@ class SiteBuilder:
         return "\n".join(out)
 
     def tile(self, page: Page, media_hash: str, gallery: str, caption=None, style="", extra="",
-             reveal: bool = True) -> str:
+             reveal: bool = True, href: str | None = None) -> str:
         cap = caption or self.media.caption(media_hash)
         width, height = self.media.size(media_hash)
         classes = "tile reveal" if reveal else "tile"
-        # A plain figure, not a link: images are display-only and never open at full size.
+        # Images are display-only: they never open at full size. At most they lead to a page.
+        img = (f'<img src="{page.url(self.media.thumb(media_hash))}" alt="{esc(cap)}" loading="lazy" '
+               f'width="{width}" height="{height}" draggable="false">')
+        if href:
+            img = f'<a class="tile-link" href="{page.url(href)}" draggable="false">{img}</a>'
         return f"""<figure class="{classes}"{style}{extra}>
-  <img src="{page.url(self.media.thumb(media_hash))}" alt="{esc(cap)}" loading="lazy" width="{width}" height="{height}" draggable="false">
+  {img}
   <figcaption class="tile-cap">{esc(cap)}</figcaption>
 </figure>"""
 
@@ -324,15 +328,22 @@ class SiteBuilder:
         placement = Collage(self.media, hashes, hints, lanes)
         captions = record.get("captions", {})
 
+        links = self.site.get("home_links", {}) if draggable else {}
         tiles = []
         for item in placement.items:
+            slug = links.get(item["hash"])
+            if draggable and not slug:
+                # Reminder for the site owner: this image does not lead anywhere yet.
+                print(f"TODO: landing-page image not linked yet: {captions.get(item['hash']) or self.media.caption(item['hash'])} "
+                      f"(set it in content/site.json -> home_links)")
             style = (
                 f' style="--x:{item["x"]};--y:{item["y"]};'
                 f'--w:{item["w"]};--z:{item["z"]};--tilt:{item["tilt"]}deg"'
             )
             tiles.append(
                 self.tile(page, item["hash"], gallery, captions.get(item["hash"]), style,
-                          reveal=not draggable)
+                          reveal=not draggable,
+                          href=f"works/{slug}.html" if slug else None)
             )
         classes = "collage collage-freeform" if draggable else "collage"
         return (

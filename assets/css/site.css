@@ -802,6 +802,10 @@ a {
   margin-bottom: clamp(0.9rem, 1.6vw, 1.6rem);
 }
 
+.tile-link {
+  display: block;
+}
+
 .tile img {
   display: block;
   width: 100%;
@@ -932,6 +936,7 @@ a {
 }
 
 .collage-freeform .tile.is-dragging,
+.collage-freeform .tile.is-dragging .tile-link,
 .collage-freeform .tile:hover.is-dragging {
   cursor: grabbing;
   opacity: 0.85;

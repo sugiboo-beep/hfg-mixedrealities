@@ -333,7 +333,6 @@
           originTop: rect.top - hostRect.top,
           dragging: false
         };
-        tile.setPointerCapture(event.pointerId);
       });
 
       container.addEventListener("pointermove", function (event) {
@@ -343,6 +342,8 @@
         if (!active.dragging && Math.hypot(dx, dy) > 6) {
           active.dragging = true;
           active.tile.classList.add("is-dragging");
+          // Captured only once it is a real drag, so a plain click still reaches the tile's link.
+          active.tile.setPointerCapture(event.pointerId);
         }
         if (active.dragging) {
           event.preventDefault();

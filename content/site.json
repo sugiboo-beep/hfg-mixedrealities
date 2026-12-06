@@ -172,6 +172,33 @@
    "cover": "G2952547870625868394354467949734",
    "project": "the-floor-is-lava",
    "skip": 2
+  },
+  {
+   "slug": "michelle-emmert",
+   "source": "michelle-emmert",
+   "title": "Plumbing The Sublime",
+   "author": "Michelle Emmert",
+   "cover": "M3055928029201873255195050790054",
+   "project": "the-floor-is-lava",
+   "skip": 2
+  },
+  {
+   "slug": "paula-michelle",
+   "source": "paula-michelle",
+   "title": "The Burning Field",
+   "author": "Paula Michelle",
+   "cover": "Q3055928029257213487416179444902",
+   "project": "the-floor-is-lava",
+   "skip": 2
+  },
+  {
+   "slug": "hoin-ji",
+   "source": "hoin-ji",
+   "title": "Hoin III",
+   "author": "Hoin Ji",
+   "cover": "W3055928029164979767047631686822",
+   "project": "diploma",
+   "skip": 2
   }
  ],
  "sections": [
@@ -308,5 +335,12 @@
    "link_label": "Details and registration",
    "image": "2B79D685F3DAA7FE174D1710"
   }
- ]
+ ],
+ "home_links": {
+  "_note": "Landing-page Selected Works: image hash -> slug of a page in 'works'. null = not linked yet (TODO).",
+  "M3055928029201873255195050790054": "michelle-emmert",
+  "Q3055928029257213487416179444902": "paula-michelle",
+  "W3055928029164979767047631686822": "hoin-ji",
+  "R3055928029220319999268760341670": null
+ }
 }
