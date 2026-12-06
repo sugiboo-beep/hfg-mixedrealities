@@ -859,7 +859,13 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="{thumbnail}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1efa">
-<script>document.documentElement.className += " has-js";</script>
+<script>
+document.documentElement.className += " has-js";
+/* Safety net: if the site script has not started within 4 s (a failed or half-deployed load), show the content anyway. */
+setTimeout(function () {{
+  if (!window.__siteReady) document.documentElement.className = document.documentElement.className.replace(" has-js", "");
+}}, 4000);
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">

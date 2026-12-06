@@ -394,6 +394,7 @@
   /* --------------------------------------------------------------- app */
 
   function Site() {
+    window.__siteReady = true; // tells the failsafe in each page's <head> that the script loaded
     var toast = new Toast();
     new ScrollChrome();
 
