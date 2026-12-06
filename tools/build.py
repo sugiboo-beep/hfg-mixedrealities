@@ -426,7 +426,7 @@ class SiteBuilder:
     <p class="more reveal"><a class="link-inline" href="{page.url('gallery.html')}">Enter the full image archive &#8594;</a></p>
   </section>
 
-  <section class="shell band">
+  <section class="shell band home-contributions">
     {self.label('Contributions', 'The Floor is Lava')}
     <div class="cards">{cards}</div>
   </section>

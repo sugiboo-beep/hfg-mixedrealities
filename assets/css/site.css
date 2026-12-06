@@ -1788,3 +1788,10 @@ a {
     display: none;
   }
 }
+
+/* Landing page, phones and small tablets: the Contributions cards are left out. */
+@media (max-width: 900px) {
+  .home-contributions {
+    display: none;
+  }
+}
